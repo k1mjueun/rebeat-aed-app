@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>REBEAT · 관리자</title>
+  <link rel="stylesheet" href="css/style.css?v=2" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23e50914'/%3E%3Cpath d='M54 20 32 56h16l-4 24 24-38H50z' fill='white'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <!-- iPad 목업 스테이지 -->
+  <div class="stage">
+    <div class="device-scaler" id="scaler">
+      <div class="ipad">
+        <div class="ipad__screen">
+
+  <!-- 로그인 화면 -->
+  <div id="login" class="login">
+    <div class="login__brandside">
+      <div class="login__logo">
+        <img src="img/logo.svg" alt="RE:BEAT" class="brand-logo brand-logo--login" />
+      </div>
+      <div class="login__hero">
+        <span class="login__eyebrow">ICN · 응급 AED 관제 시스템</span>
+        <h1>생명을 향해<br />가장 빠르게 달립니다.</h1>
+        <p>인천국제공항 전 출국장에 배치된 응급 AED 안내 로봇을 하나의 화면에서 관제하고 출동을 지휘하세요.</p>
+      </div>
+      <div class="login__stats">
+        <div class="s"><b>6</b><span>운영 로봇</span></div>
+        <div class="s"><b>2</b><span>운영 터미널</span></div>
+        <div class="s"><b>24/7</b><span>실시간 관제</span></div>
+      </div>
+    </div>
+    <!-- 우측 하단 로그인 버튼 -->
+    <button class="login-fab" id="loginFab" type="button" aria-label="로그인">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><path d="M12 2v10"/></svg>
+    </button>
+
+    <!-- 로그인 창 (팝업) -->
+    <div class="login-popup hidden" id="loginPopup">
+      <div class="login-popup__card">
+        <button class="login-popup__close" id="loginClose" type="button" aria-label="닫기">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+        <form class="login__form" id="loginForm">
+          <h2>관리자 로그인</h2>
+          <p class="sub">등록된 관제 계정으로 로그인하세요.</p>
+          <div class="field">
+            <label for="lid">관리자 ID</label>
+            <input id="lid" type="text" value="admin@icn-aed.kr" autocomplete="username" />
+          </div>
+          <div class="field">
+            <label for="lpw">비밀번호</label>
+            <input id="lpw" type="password" value="" autocomplete="current-password" />
+          </div>
+          <div class="login__opts">
+            <label><input type="checkbox" checked /> 로그인 상태 유지</label>
+            <a href="#">비밀번호 찾기</a>
+          </div>
+          <button type="submit" class="btn-primary">로그인</button>
+          <p class="login__hint">데모 계정이 입력되어 있습니다. 바로 로그인하세요.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 앱 셸 -->
+  <div id="app" class="app hidden">
+    <aside class="sidebar">
+      <div class="sidebar__brand">
+        <img src="img/logo.svg" alt="RE:BEAT" class="brand-logo brand-logo--side" />
+        <div><b>REBEAT</b><span>인천국제공항 관제센터</span></div>
+      </div>
+      <nav class="nav" id="nav"><!-- JS 렌더 --></nav>
+      <div class="sidebar__foot">
+        <div class="av">관</div>
+        <div class="who"><b>김관제 주임</b><span>응급 로봇 관리자</span></div>
+        <button class="logout-btn" id="btnLogout" title="로그아웃">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="header">
+        <button class="iconbtn menu-btn" id="btnMenu" title="사이드바 접기/펼치기">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+        <div class="header__title" id="headerTitle"></div>
+        <div class="header__actions">
+          <div class="header__clock">
+            <span id="date">—</span>
+            <b class="mono" id="clock">--:--:--</b>
+          </div>
+          <div class="header__div"></div>
+          <button class="iconbtn" id="btnSearch" title="검색">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+          </button>
+        </div>
+      </header>
+      <main class="content" id="view"><!-- 화면 렌더 --></main>
+    </div>
+  </div>
+
+  <div id="modalRoot"></div>
+  <div class="toast-wrap" id="toastWrap"></div>
+  <div class="ipad__home"></div>
+
+        </div><!-- /.ipad__screen -->
+      </div><!-- /.ipad -->
+    </div><!-- /.device-scaler -->
+  </div><!-- /.stage -->
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    // iPad 목업: 화면 크기에 맞춰 기기 자동 스케일
+    (function () {
+      var scaler = document.getElementById('scaler');
+      var ipad = scaler.querySelector('.ipad');
+      function fit() {
+        var margin = 40;
+        var w = ipad.offsetWidth, h = ipad.offsetHeight;
+        var k = Math.min((window.innerWidth - margin) / w, (window.innerHeight - margin) / h, 1.2);
+        scaler.style.transform = 'scale(' + k + ')';
+      }
+      window.addEventListener('resize', fit);
+      window.addEventListener('orientationchange', fit);
+      fit();
+    })();
+  </script>
+</body>
+</html>

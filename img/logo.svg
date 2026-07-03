@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none" role="img" aria-label="RE:BEAT">
+  <!-- 앱 포인트 레드 정사각 배경 -->
+  <rect width="512" height="512" fill="#e50914"/>
+  <!-- 마크: 다크 R + 레드 심전도(원본 색상) -->
+  <g transform="translate(32,4)" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="#3d3838" stroke-width="34">
+      <path d="M205 110 V270"/>
+      <path d="M205 110 H295 a58 58 0 0 1 0 116 H205"/>
+    </g>
+    <path d="M268 216 L360 270" stroke="#3d3838" stroke-width="38"/>
+    <path d="M234 150 H300" stroke="#e1251b" stroke-width="30"/>
+    <path d="M70 235 H150 L166 235 L182 203 L200 235 L214 235 L226 138 L244 322 L262 235 L285 235"
+          stroke="#ffffff" stroke-width="12"/>
+  </g>
+  <!-- 워드마크: 다크 + 레드 콜론(원본 색상) -->
+  <text x="256" y="452" text-anchor="middle"
+        font-family="'Segoe UI', 'Malgun Gothic', -apple-system, BlinkMacSystemFont, sans-serif"
+        font-weight="800" font-size="64" letter-spacing="6" fill="#3d3838">RE<tspan fill="#e1251b">:</tspan>BEAT</text>
+</svg>
