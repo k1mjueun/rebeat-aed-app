@@ -237,18 +237,22 @@
     </svg>`;
   }
 
-  // 로봇 마커 미세 이동 애니메이션 (살아있는 느낌)
+  // 로봇 마커 자동 이동 애니메이션 — 응급 현장까지 끝까지 이동
   function animateRobot(hall) {
     const m = document.getElementById("robotMarker");
     if (!m || !hall.emergency || state._markerBusy) return;
     const from = hall.robotPos, to = hall.emergency;
+    const ease = (x) => x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
     let t = 0;
     const step = () => {
-      t += 0.012; if (t > 1) return;
-      const x = from.x + (to.x - from.x) * t * 0.35;
-      const y = from.y + (to.y - from.y) * t * 0.35;
-      m.setAttribute("transform", `translate(${x},${y})`);
-      requestAnimationFrame(step);
+      const el = document.getElementById("robotMarker");
+      if (!el) return; // 화면 이탈 → 정지
+      t += 0.002;
+      const e = ease(Math.min(t, 1));
+      const x = from.x + (to.x - from.x) * e;
+      const y = from.y + (to.y - from.y) * e;
+      el.setAttribute("transform", `translate(${x},${y})`);
+      if (t < 1) requestAnimationFrame(step);
     };
     step();
   }

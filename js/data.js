@@ -9,7 +9,7 @@ window.DB = (function () {
     {
       id: "T1-1", name: "제1터미널 · 출국장 1", robot: "AED-01",
       robotPos: { x: 300, y: 300 }, dock: { x: 140, y: 500 },
-      emergency: null, battery: 92, status: "idle"
+      emergency: { x: 250, y: 175, since: "00:31", type: "심정지 의심" }, battery: 92, status: "dispatch"
     },
     {
       id: "T1-2", name: "제1터미널 · 출국장 2", robot: "AED-02",
@@ -42,7 +42,7 @@ window.DB = (function () {
   const robots = [
     {
       id: "AED-01", hall: "T1-출국장1", battery: 92, signal: "양호", firmware: "v3.2.1",
-      lastCheck: "2026-07-03 08:12", state: "정상",
+      lastCheck: "2026-07-03 08:12", state: "출동중",
       systems: { motor: "정상", lidar: "정상", camera: "정상", speaker: "정상", brake: "정상", wheels: "정상" }
     },
     {
